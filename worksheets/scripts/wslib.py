@@ -11,8 +11,8 @@
 Layout (wslib.py and the build scripts live in sources/):
     worksheets/
       sources/    wslib.py, build_<topic>.py, figs/, generated <slug>-*.typ
-      questions/  <slug>-worksheet.pdf, ALL-worksheets.pdf
-      answers/    <slug>-answer-key.pdf, ALL-answer-keys.pdf
+      questions/  <slug>-worksheet.pdf
+      answers/    <slug>-answer-key.pdf
 
 Typst helpers usable in questions and answers:
     #ex("2021 Q3")                 tag linking to a past exam question

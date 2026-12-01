@@ -15,8 +15,8 @@ Everything lives in one `worksheets/` directory in the project, split into three
 
 ```
 worksheets/
-  questions/  <slug>-worksheet.pdf for every topic, plus ALL-worksheets.pdf
-  answers/    <slug>-answer-key.pdf for every topic, plus ALL-answer-keys.pdf
+  questions/  <slug>-worksheet.pdf for every topic
+  answers/    <slug>-answer-key.pdf for every topic
   sources/    wslib.py, build_<topic>.py, figs.py, figs/, the generated <slug>-*.typ,
               and any other source files (mock-exam builders, custom question files)
 ```
@@ -24,7 +24,7 @@ worksheets/
 Never leave PDFs, `.typ` files or scripts loose in `worksheets/`. `wslib.py` enforces this: it
 writes the `.typ` next to itself in `sources/` (so `figs/...` paths resolve) and compiles the
 PDFs into `../questions/` and `../answers/`. Run build scripts and `check_sheets.py` from
-`sources/`. Custom builders and merge scripts must follow the same layout. If an existing
+`sources/`. Custom builders must follow the same layout. If an existing
 project uses a flat layout, move its files into these folders first.
 
 ## What a good worksheet is
@@ -129,8 +129,7 @@ Use past exams to decide what matters, but do not overfit to them:
    code (`check_sheets.py --render <slug> <page> ...`), look at the PNGs, fix layout problems,
    rebuild, and delete `_render_*.png`. Open one answer-key page to confirm statements and
    answers appear together.
-10. Combined sheets. Always merge all topic sheets into `questions/ALL-worksheets.pdf` and
-    `answers/ALL-answer-keys.pdf` (with PDF bookmarks per topic). Only if the user explicitly asks for a
+10. Mock exam. Do not merge the topic sheets into combined PDFs. Only if the user explicitly asks for a
     mock or practice exam, build a mixed-topic one (`build_mock.py`) in the official past-exam
     format (category tag, points, for example 4-option MCQ). Its distractors should come from
     computed typical mistakes and differ from the correct value by at least ~15%. Its PDFs go
