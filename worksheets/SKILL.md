@@ -83,14 +83,28 @@ Use past exams to decide what matters, but do not overfit to them:
    (for example "fill the state diagram", "pipeline snapshot at cycle N", "storage-cost
    calculation"). Also list slide concepts that are examinable but have not appeared yet. If the
    user only asked for the analysis, stop here and report.
-4. Plan the sheets. One sheet per lecture or topic (merge tiny ones). Size them with the table
-   in `references/conventions.md`. For each sheet, sketch the learning path: the list of concepts
+4. Diagnose the reader. Before planning or writing any sheet, ask the user 8 short questions in
+   the chat, then stop and wait for the answers. Do not build anything until they reply. Cover
+   the topics in scope and run from easy to hard: roughly 2 on prerequisites the course takes for
+   granted (for example dot product vs elementwise product, matrix shapes, what a layer is), 3 on
+   core definitions and mechanisms, 2 small calculations or traces, and 1 exam-level question.
+   Keep each one answerable in a line or two and tell the user that "I don't know" is a useful
+   answer. Do not give the answers in the same message. Then grade each reply as solid, shaky or
+   missing, and tell the user briefly what you found (strengths, gaps, misconceptions). Save the
+   result to `worksheets/sources/learner_profile.md` and reuse it for later sheets instead of
+   asking again, unless the user asks for a new diagnostic or starts a very different topic. Use
+   it in planning (see "Calibrate to the reader" in `references/conventions.md`): add foundation
+   parts for missing prerequisites, slow down where answers were shaky, and keep basics short where
+   they were solid. If the user says to skip the diagnostic, assume a reader who attended the
+   lectures but remembers little.
+5. Plan the sheets. One sheet per lecture or topic (merge tiny ones). Size them with the table
+   in `references/conventions.md`, adjusted by the learner profile. For each sheet, sketch the learning path: the list of concepts
    in the order they should be learned, and which question teaches each one. Tell the user the
    plan briefly (topic, slides, weight, number of questions), then proceed.
-5. Set up. Create `worksheets/{questions,answers,sources}/`, copy `scripts/wslib.py` into
+6. Set up. Create `worksheets/{questions,answers,sources}/`, copy `scripts/wslib.py` into
    `worksheets/sources/` and write one `build_<topic>.py` per sheet there (see `assets/example_build.py`). Structure each sheet as Parts
    A, B, C... that go from basics to exam-style synthesis, each with a one-line intro.
-6. Write the questions following the conventions: self-contained (no "slide 4", "the lecture's
+7. Write the questions following the conventions: self-contained (no "slide 4", "the lecture's
    example", "previous question"; restate everything inline), fresh numbers, exam-format mirrors
    tagged with `#ex("YEAR Qn")`, fill-in tables via `#ft` with per-row given data pre-filled in
    the table, filled answer tables via `#at`. Check every number with a quick calculation before
@@ -98,7 +112,7 @@ Use past exams to decide what matters, but do not overfit to them:
    choose robust query points. Answers must be long, worked explanations, not bare results:
    explain the concept, show every step, justify non-obvious moves, and flag the common mistake
    (see rule 5 in `references/conventions.md`).
-7. Figures where they really help. For each question ask: would a reader understand it faster
+8. Figures where they really help. For each question ask: would a reader understand it faster
    or more reliably with a picture than with the text alone? If yes, add one; if it would only
    decorate or repeat what one sentence already says, don't. Typical yes: a circuit, netlist or
    structure the reader would otherwise sketch themselves to work on it (any multi-gate or
@@ -120,21 +134,21 @@ Use past exams to decide what matters, but do not overfit to them:
    and redo it if wires cross gates, labels overlap or it is cluttered. Embed with `#fig("figs/name.png", w: 30%)` inside the question (or once in a part
    intro if the whole part uses it) and refer to it as "the circuit below". Keep crops black and
    white and at most ~40% width (wide circuits up to ~65%).
-8. Build with `cd worksheets/sources && python3 build_<topic>.py` (compiles both PDFs into
+9. Build with `cd worksheets/sources && python3 build_<topic>.py` (compiles both PDFs into
    `../questions/` and `../answers/`).
-9. Check with `python3 <skill>/scripts/check_sheets.py` (run in `sources/`) and fix every `[ref]` and `[underscore]`
+10. Check with `python3 <skill>/scripts/check_sheets.py` (run in `sources/`) and fix every `[ref]` and `[underscore]`
    hit. Skim the question list for questions that silently rely on slide content (unexplained
    numbers or figures, "the three X from class"), and for the progression: does each question
    add something, and are there near-duplicates to cut? Render a few pages with tables, traces or
    code (`check_sheets.py --render <slug> <page> ...`), look at the PNGs, fix layout problems,
    rebuild, and delete `_render_*.png`. Open one answer-key page to confirm statements and
    answers appear together.
-10. Mock exam. Do not merge the topic sheets into combined PDFs. Only if the user explicitly asks for a
+11. Mock exam. Do not merge the topic sheets into combined PDFs. Only if the user explicitly asks for a
     mock or practice exam, build a mixed-topic one (`build_mock.py`) in the official past-exam
     format (category tag, points, for example 4-option MCQ). Its distractors should come from
     computed typical mistakes and differ from the correct value by at least ~15%. Its PDFs go
     in `questions/` and `answers/`, its builder in `sources/`.
-11. Report briefly: files, a per-sheet table (topic, slides, number of questions, exam weight,
+12. Report briefly: files, a per-sheet table (topic, slides, number of questions, exam weight,
     highlights), assumptions (for example the timing model or debatable course conventions), and
     topics left out and why.
 

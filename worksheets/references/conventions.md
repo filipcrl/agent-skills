@@ -13,6 +13,24 @@ previous question? If the answer is "nothing", cut it or merge it. Two questions
 the same thing with different numbers are only worth it when the format is a recurring exam
 template. Keep the sheet as short as it can be while still covering everything examinable.
 
+## Calibrate to the reader
+
+The diagnostic (workflow step 4) sets the starting point. Never assume background the reader
+showed they lack.
+
+- Missing prerequisite: open the sheet with a "Part 0: Foundations" that teaches it from zero
+  with tiny numeric drills (for example: one dot product, then one elementwise product, then
+  softmax of a 3-number row, then a matrix shape check). Only then use it inside a bigger question.
+- Introduce every new term with a one-sentence plain-language intuition before asking about it
+  ("the query is what a token is looking for, the key is what it offers for matching").
+- Shaky concept: split it into single steps, one question each, before the combined version.
+  Bad: one question that asks for scores, masking, softmax and outputs at once. Good: softmax of
+  one row; then masking of a given score matrix; then the full attention computation.
+- In worked answers, define symbols at first use (⊙, ·, ᵀ, shapes like (B, T, D)) and say where
+  every intermediate row or number comes from ("row 2 of the score table above, with the entry
+  for token 3 set to −∞").
+- Solid concept: keep its basics to one quick check and spend the space on exam-level work.
+
 ## What to cover
 
 Cover every concept in the slides that could reasonably be asked on an exam, including ones
