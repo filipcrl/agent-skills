@@ -31,6 +31,12 @@ asked: history, anecdotes, motivation slides, tool screenshots, things mentioned
      a niche mechanism in one sentence before asking about it.
    - A shared machine-model box at the start of a part is fine if questions say "using the
      machine model at the start of this part".
+   - Numbers go in the question. Sheet or part headers may define notation, formulas and named
+     configurations ("Model M"), but any number a question needs (sizes, widths, latencies,
+     rates) must be restated in the question itself. Bad: "For Model M with B = 8 and T = 2048,
+     how many bytes is x?" (D hidden in the header). Good: "For Model M (D = 4096) with B = 8
+     and T = 2048, how many bytes is x in bf16?". The answer should also name each number's
+     source when substituting ("B·T·D = 8 × 2048 × 4096").
 2. Vary the type: define or explain, compare (tables), trace (fill-in tables), compute (all
    numbers given), design (open-ended with sub-parts (a)(b)(c)).
 3. Fresh numbers. Mirror past-exam formats but change the parameters so old solutions can't be
